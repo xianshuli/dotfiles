@@ -1,0 +1,15 @@
+#put this file under ~/.ssh/
+#these setting is used to avoid ssh timeout
+HOST *
+    ServerAliveInterval 60
+    ServerAliveCountMax 120
+    # commands below is to copy local bashrc to remote host and source it to synchronize
+    # the setting, but needs to upgrade ssh to newest version, otherwise will not work
+    # RemoteCommand scp steedsdeeds.corp.gq1.yahoo.com:~/.bashrc ~/.bashrc && source ~/.bashrc && exec bash --login
+    # PermitLocalCommand yes
+    # LocalCommand scp yourname@someserver:/dir/dotbash /local/home/dir/.bashrc
+
+# Automatically attach or create new tmux session after ssh
+HOST xianshuli.c.googlers.com
+  RequestTTY yes
+  RemoteCommand tmux -CC new -A -t 0 -D

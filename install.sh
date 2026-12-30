@@ -26,9 +26,14 @@ clone_if_missing() {
   fi
 }
 
-# 1. Link shell and editor configs managed in this repo.
+# 1. Link shell, editor, and SSH configs managed in this repo.
 link_file "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
 link_file "$DOTFILES_DIR/.vimrc" "$HOME/.vimrc"
+
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+chmod 600 "$DOTFILES_DIR/ssh/config"
+link_file "$DOTFILES_DIR/ssh/config" "$HOME/.ssh/config"
 
 # 2. Install official Oh My Zsh if not already present (without overwriting .zshrc).
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
@@ -49,6 +54,13 @@ mkdir -p "$HOME/.vim_runtime/my_plugins"
 link_file "$DOTFILES_DIR/vim/my_plugins/cscope" "$HOME/.vim_runtime/my_plugins/cscope"
 clone_if_missing https://github.com/ntpeters/vim-better-whitespace.git "$HOME/.vim_runtime/my_plugins/vim-better-whitespace"
 clone_if_missing https://github.com/ojroques/vim-oscyank.git "$HOME/.vim_runtime/my_plugins/vim-oscyank"
+
+# 5. macOS-only configs.
+if [ "$(uname -s)" = "Darwin" ]; then
+  mkdir -p "$HOME/.config/karabiner"
+  link_file "$DOTFILES_DIR/karabiner/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
+  echo "Note: iTerm2 profiles are saved under $DOTFILES_DIR/iterm2/ (import via iTerm2 Preferences -> Profiles -> Other Actions -> Import JSON Profiles)."
+fi
 
 # Optional: uncomment or add more files once you move them into this repo.
 # [ -f "$DOTFILES_DIR/.tmux.conf" ] && link_file "$DOTFILES_DIR/.tmux.conf" "$HOME/.tmux.conf"
